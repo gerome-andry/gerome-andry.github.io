@@ -1,0 +1,20 @@
+{{- /*
+  Row of links from front matter:
+    links:
+      - {name: Paper, url: "https://arxiv.org/abs/..."}
+      - {name: Slides, url: "slides.pdf"}   # file in the page folder
+  A "BibTeX" link to the citation block is appended when `bibtex` is set.
+*/ -}}
+{{- $items := slice }}
+{{- range .Params.links }}
+  {{- $url := .url }}
+  {{- with $.Resources.Get .url }}{{ $url = .RelPermalink }}{{ end }}
+  {{- $ext := strings.HasPrefix $url "http" }}
+  {{- $items = $items | append (printf `<a href="%s"%s>%s</a>` $url (cond $ext ` target="_blank" rel="noopener"` "") .name) }}
+{{- end }}
+{{- with .Params.bibtex }}
+  {{- $items = $items | append `<a href="#citation">BibTeX</a>` }}
+{{- end }}
+{{- with $items }}
+<p class="paper-links">{{ delimit . " · " | safeHTML }}</p>
+{{- end }}

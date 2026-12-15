@@ -1,0 +1,39 @@
+/* Video covers and in-page videos (see layouts/partials/cover.html, shortcodes/video.html) */
+.entry-cover video,
+.post-content video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+    background: var(--code-bg);
+}
+
+.entry-cover video {
+    width: 90%;
+    margin: 0 auto;
+    pointer-events: none;
+}
+
+.post-content figure.video {
+    margin: 1rem 0 var(--content-gap);
+}
+
+/* Images get width/height attributes (render-image hook): keep them responsive */
+.post-content img {
+    height: auto;
+}
+
+/* Paper pages (partials/paper_links.html) */
+.post-content .paper-links {
+    margin: 0 0 var(--content-gap);
+}
+
+/* Banner on the paper page itself: full content width */
+.post-single .entry-cover img,
+.post-single .entry-cover video {
+    width: 100%;
+}
+
+.post-single .entry-cover figcaption {
+    margin-top: 6px;
+}

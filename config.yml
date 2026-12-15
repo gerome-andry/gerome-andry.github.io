@@ -15,26 +15,16 @@ menu:
         - name: Publications
           url: papers/
           weight: 1
-        # - name: Blog
+        # - name: Blog   # re-enable with the first non-paper post
         #   url: blog/
         #   weight: 2
-        # - name: Search  
-        #   url: /search/  
-        #   weight: 3
-        # - name: Courses
-        #   url: courses/
-        #   weight: 2
-        # - name: Data
-        #   url: data/
-        #   weight: 3 
-        # - name: Newsletter
-        #   url: https://pmichaillat.substack.com
-        #   weight: 4
 
 params:
     description: "I'm a PhD student at University of Liège working on the use of 
     Deep Learning for sciences, specifically generative/probabilistic models."
-    author: Gerome
+    author: Gérôme Andry
+    highlightAuthor: "Gérôme Andry"   # shown in bold in author lists
+    homeLatest: 3                     # number of recent papers/posts on the home page
     # googleAnalyticsID: "G-XXXXX"
     DateFormat: "January 2006"
     defaultTheme: light
@@ -54,7 +44,7 @@ params:
     ShowWordCount: false
     UseHugoToc: true
     comments: false
-    math: true
+    # math: KaTeX is loaded only on pages with `math: true` in their front matter
     profileMode:
           enabled: true
           title: Gérôme Andry
@@ -73,16 +63,6 @@ params:
               url: /papers/
             # - name: Blog
             #   url: /blog/
-            # - name: Courses
-            #   url: courses/
-            # - name: Data
-            #   url: data/
-            # - name: Newsletter
-            #   url: https://pmichaillat.substack.com
-            # - name: Tags
-            #   url: tags/
-            # - name: Archive
-            #   url: archive/
     socialIcons:
         - name: CV
           url: cv.pdf
@@ -90,20 +70,14 @@ params:
           url: mailto:gandry@uliege.be
         - name: Google Scholar
           url: https://scholar.google.com/citations?user=YZxxzigAAAAJ&hl=fr
-        # - name: YouTube
-        #   url: https://www.youtube.com/@pmichaillat
         - name: GitHub
           url: https://github.com/gerome-andry
-        # - name: Substack
-        #   url: https://pmichaillat.substack.com
         - name: Bluesky
           url: https://bsky.app/profile/gandry.bsky.social
         - name: Linkedin
           url: https://www.linkedin.com/in/g%C3%A9r%C3%B4me-andry-012a35246/
         - name: Location
           url: location/
-        - name: Office Hours
-          url: officehours/
 
     assets:
         disableHLJS: true
@@ -127,10 +101,3 @@ markup:
         endLevel: 2
         ordered: false
         startLevel: 2
-
-# for search
-# outputs:
-#      home:
-#          - HTML
-#          - RSS
-#          - JSON

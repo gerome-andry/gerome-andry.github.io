@@ -1,0 +1,55 @@
+{{- /*
+  Override of PaperMod's cover partial.
+  - `cover.video: "banner.mp4"` (page bundle) renders a muted looping video,
+    with `cover.image` used as its poster. Much lighter than an animated GIF.
+  - Responsive sizes of bundle images are generated as WebP.
+*/ -}}
+{{- with .cxt}} {{/* Apply proper context from dict */}}
+{{- if (and .Params.cover.image (not $.isHidden)) }}
+<figure class="entry-cover">
+    {{- $loading := cond $.IsSingle "eager" "lazy" }}
+    {{- $alt := (.Params.cover.alt | default .Params.cover.caption | plainify) }}
+    {{- $responsiveImages := (.Params.cover.responsiveImages | default site.Params.cover.responsiveImages) | default true }}
+
+    {{- $cover := (.Resources.ByType "image").GetMatch (printf "*%s*" (.Params.cover.image)) }}
+    {{- $video := "" }}
+    {{- with .Params.cover.video }}{{ $video = $.cxt.Resources.GetMatch . }}{{ end }}
+
+    {{- $sizes := (slice 360 480 720 1080) }}
+    {{- $processableFormats := (slice "jpg" "jpeg" "png" "tif" "bmp" "webp") -}}
+
+    {{- if $video }}
+        <video autoplay muted loop playsinline disablepictureinpicture preload="metadata"
+            {{- with $cover }} poster="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}"{{ end }}
+            aria-label="{{ $alt }}">
+            <source src="{{ $video.RelPermalink }}" type="{{ $video.MediaType.Type }}">
+        </video>
+    {{- else if $cover -}}
+        {{- if (and (in $processableFormats $cover.MediaType.SubType) $responsiveImages) }}
+            <img loading="{{ $loading }}"
+                srcset='{{- range $size := $sizes -}}
+                            {{- if (gt $cover.Width $size) }}
+                                {{- printf "%s %dw," (($cover.Resize (printf "%dx webp" $size)).RelPermalink) $size }}
+                            {{- end }}
+                        {{- end }}
+                        {{- printf "%s %dw" (($cover.Resize (printf "%dx webp" $cover.Width)).RelPermalink) $cover.Width }}'
+                src="{{ $cover.RelPermalink }}"
+                sizes="(min-width: 768px) 720px, 100vw"
+                width="{{ $cover.Width }}" height="{{ $cover.Height }}"
+                alt="{{ $alt }}">
+        {{- else }}
+            <img loading="{{ $loading }}" src="{{ $cover.RelPermalink }}" alt="{{ $alt }}">
+        {{- end }}
+    {{- else }}
+        {{- /* Absolute URL or file in /static: no processing */}}
+        <img loading="{{ $loading }}" src="{{ .Params.cover.image | absURL }}" alt="{{ $alt }}">
+    {{- end }}
+
+    {{- if $.IsSingle }}
+        {{ with .Params.cover.caption -}}
+            <figcaption>{{ . | markdownify }}</figcaption>
+        {{- end }}
+    {{- end }}
+</figure>
+{{- end }}
+{{- end -}}

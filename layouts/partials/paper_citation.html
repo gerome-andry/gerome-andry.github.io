@@ -1,0 +1,5 @@
+{{- /* Citation block from the `bibtex` front matter field. */ -}}
+{{- with .Params.bibtex }}
+<h2 id="citation">Citation</h2>
+{{ transform.Highlight (strings.TrimSpace .) "bibtex" }}
+{{- end }}

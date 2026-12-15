@@ -1,62 +1,40 @@
 ---
-title: "Paper Title (less than 70 characters)" 
+# For arXiv papers, prefer: python3 scripts/new_paper.py <arxiv-id>
+# Otherwise: hugo new papers/<slug>/index.md
+title: "{{ replace .File.ContentBaseName "-" " " | title }}"
 date: {{ time.Now.Format "2006-01-02" }}
-url: /papers/new_paper
-tags: ["keyword 1","keyword 2"]
-author: ["Andry Gérôme"]
-description: "Paper description for search engines (less than 155 characters)" 
-summary: "Paper summary for list page (less than 265 characters)"
+draft: true
+tags: []
+author: ["Gérôme Andry"]
+venue: ""            # e.g. "NeurIPS 2025", shown in the meta line
+description: ""      # for search engines, < 155 characters
+summary: ""          # one-sentence teaser for the publications list
 cover:
-    image: "/paper_figure.png"
-    alt: "Figure from paper"
-    relative: false
-editPost:
-    URL: "https://doi.org/paper_doi"
-    Text: "Journal/Repository Name"
-showToc: true
-
+  image: "banner.png"     # in this folder
+  # thumb: "thumb.png"    # optional crop for the publications list (about 3:2)
+  # video: "banner.mp4"   # optional animated banner, `image` is then its poster
+  alt: ""
+  # caption: ""
+  hiddenInSingle: false
+links:
+  - {name: Paper, url: ""}
+  # - {name: Code, url: "https://github.com/..."}
+  # - {name: Slides, url: "slides.pdf"}  # file in this folder
+bibtex: |
+  @article{key,
+  }
+showToc: false
 ---
 
----
+## TL;DR
 
-##### Download:
+Two sentences: the problem, and what we do about it.
 
-- [Paper](/paper.pdf)
-- [Online appendix](/appendix.pdf)
-- [Code and data](https://github.com/paper_repo)
+## How it works
 
----
+- **Key idea 1.**
+- **Key idea 2.**
+- **Key result.**
 
-##### Abstract:
+## Abstract
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-
----
-
-##### Figure X:  Figure title
-
-![](/figurex.png)
-
----
-
-##### Citation
-
-Author 1, Author 2. Year. "Title." *Journal* Volume (Issue): First page–Last page. https://doi.org/paper_doi.
-
-```BibTeX
-@article{AAYY,
-author = {Author 1 and Author 2},
-doi = {paper_doi},
-journal = {Journal},
-number = {Issue},
-pages = {XXX--YYY},
-title = {Title},
-volume = {Volume},
-year = {Year}}
-```
-
----
-
-##### Related material
-
-+ [Presentation slides](/presentation.pdf)

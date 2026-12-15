@@ -2,25 +2,20 @@
 title: "Data Assimilation as Simulation-Based Inference (Master's thesis)" 
 date: 2024-02-18
 url: papers/master_thesis
-tags: ["SBI","data assimilation"]
-author: ["Andry Gérôme"]
-description: "Paper description for search engines (less than 155 characters)" 
-summary: "Paper summary for list page (less than 265 characters)"
+tags: ["simulation-based inference","data assimilation"]
+author: ["Gérôme Andry"]
+description: "Master's thesis: recovering the full state of a dynamical system from partial, noisy observations with simulation-based inference." 
+summary: "We only ever observe part of a dynamical system (a few weather stations, not the whole atmosphere). This thesis frames data assimilation as simulation-based inference to recover the full state from those partial observations."
 cover:
     image: "DA.png"
     alt: "Data assimilation"
     relative: true
-editPost:
-    URL: "https://matheo.uliege.be/bitstream/2268.2/18255/4/MSc_thesis_Gerome_ANDRY_2023.pdf"
-    Text: "Matheo"
-showToc: true
----
-## Resources
-
-- [Thesis](https://matheo.uliege.be/bitstream/2268.2/18255/4/MSc_thesis_Gerome_ANDRY_2023.pdf)
-- [Code and data](https://github.com/gerome-andry/dasbi)
-- [Presentation slides](Msc_thesis_Presentation.pdf)
-
+venue: "Master's thesis, University of Liège"
+links:
+  - {name: Thesis, url: "https://matheo.uliege.be/bitstream/2268.2/18255/4/MSc_thesis_Gerome_ANDRY_2023.pdf"}
+  - {name: Code, url: "https://github.com/gerome-andry/dasbi"}
+  - {name: Slides, url: "Msc_thesis_Presentation.pdf"}
+showToc: false
 ---
 ## Abstract
 

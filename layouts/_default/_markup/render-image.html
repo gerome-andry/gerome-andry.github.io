@@ -1,0 +1,28 @@
+{{- /*
+  Markdown images. For raster images in the page bundle: serve a WebP copy
+  (max 1440px wide) and set width/height to avoid layout shifts.
+  Other images (absolute URLs, GIF, SVG, /static) are passed through.
+*/ -}}
+{{- $u := urls.Parse .Destination -}}
+{{- $src := $u.String -}}
+{{- $width := "" }}{{ $height := "" -}}
+{{- if not $u.IsAbs -}}
+  {{- $path := strings.TrimPrefix "./" $u.Path }}
+  {{- with or (.PageInner.Resources.Get $path) (resources.Get $path) -}}
+    {{- $img := . -}}
+    {{- if in (slice "jpeg" "png" "tiff" "bmp" "webp") .MediaType.SubType -}}
+      {{- $img = .Resize (printf "%dx webp" (math.Min .Width 1440 | int)) -}}
+    {{- end -}}
+    {{- $src = $img.RelPermalink -}}
+    {{- if ne .MediaType.SubType "svg" }}{{ $width = $img.Width }}{{ $height = $img.Height }}{{ end -}}
+    {{- with $u.Fragment }}{{ $src = printf "%s#%s" $src . }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- $attributes := merge .Attributes (dict "alt" .Text "src" $src "title" (.Title | transform.HTMLEscape) "loading" "lazy" "width" $width "height" $height) -}}
+<img
+  {{- range $k, $v := $attributes -}}
+    {{- if $v -}}
+      {{- printf " %s=%q" $k (string $v) | safeHTMLAttr -}}
+    {{- end -}}
+  {{- end -}}>
+{{- /**/ -}}

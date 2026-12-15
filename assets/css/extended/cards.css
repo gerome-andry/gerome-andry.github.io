@@ -1,0 +1,184 @@
+/* ---------- Compact publication cards (partials/paper_card.html) ---------- */
+.paper-card {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    padding: 18px;
+}
+
+.paper-thumb {
+    flex: 0 0 210px;
+    height: 140px;
+    overflow: hidden;
+    border-radius: 6px;
+}
+
+.paper-thumb img,
+.paper-thumb video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    object-fit: cover;
+    pointer-events: none;
+}
+
+.paper-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.paper-card .entry-header h2 {
+    font-size: 18px;
+    line-height: 1.35;
+}
+
+.paper-authors,
+.paper-venue {
+    margin-top: 6px;
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--secondary);
+}
+
+.paper-authors strong {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.paper-venue {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+}
+
+.venue-badge {
+    padding: 1px 9px;
+    border-radius: 10px;
+    background: var(--lightpurple);
+    color: var(--primary);
+    font-weight: 500;
+}
+
+.paper-draft {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--secondary);
+    border: 1px dashed var(--secondary);
+    border-radius: 6px;
+    padding: 0 6px;
+    vertical-align: middle;
+}
+
+.paper-card .entry-content {
+    margin: 10px 0 0;
+    font-size: 14px;
+    -webkit-line-clamp: 3;
+}
+
+.paper-chips {
+    position: relative;
+    z-index: 1;               /* above the card-wide .entry-link */
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+}
+
+.chip {
+    padding: 1px 10px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--secondary);
+    border: 1px solid var(--tertiary);
+    border-radius: 12px;
+    transition: border-color 0.1s, color 0.1s;
+}
+
+.chip:hover {
+    color: var(--darkpurple);
+    border-color: var(--darkpurple);
+}
+
+/* Small screens: banner on top, uncropped */
+@media (max-width: 600px) {
+    .paper-card {
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .paper-thumb {
+        flex: none;
+        width: 100%;
+        height: auto;
+    }
+
+    .paper-thumb img,
+    .paper-thumb video {
+        height: auto;
+        max-height: 190px;
+    }
+}
+
+/* ---------- Home page (partials/index_profile.html) ---------- */
+.button {
+    background: var(--lightpurple);
+}
+
+.home-latest {
+    width: 100%;
+    margin-top: 32px;
+}
+
+.home-latest h2 {
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--secondary);
+}
+
+.home-latest ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.home-latest li {
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    column-gap: 12px;
+    padding: 8px 0;
+    border-top: 1px solid var(--tertiary);
+}
+
+.latest-date {
+    padding-top: 1px;
+    font-size: 13px;
+    color: var(--secondary);
+}
+
+.home-latest li a {
+    font-weight: 500;
+}
+
+.home-latest li a:hover,
+.latest-all:hover {
+    color: var(--darkpurple);
+}
+
+.latest-venue {
+    grid-column: 2;
+    font-size: 13px;
+    color: var(--secondary);
+}
+
+.latest-all {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 14px;
+    color: var(--secondary);
+}

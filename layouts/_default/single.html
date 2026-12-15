@@ -29,11 +29,13 @@
   {{- partial "toc.html" . }}
   {{- end }}
 
-  {{- if .Content }}
+  {{- if or .Content .Params.links .Params.bibtex }}
   <div class="post-content">
+    {{- partial "paper_links.html" . }}
     {{- if not (.Param "disableAnchoredHeadings") }}
     {{- partial "anchored_headings.html" .Content -}}
     {{- else }}{{ .Content }}{{ end }}
+    {{- partial "paper_citation.html" . }}
   </div>
   {{- end }}
 

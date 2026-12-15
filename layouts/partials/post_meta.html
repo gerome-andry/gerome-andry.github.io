@@ -14,8 +14,14 @@
 
 {{- if not (.Param "hideAuthor") -}}
 {{- with (partial "author.html" .) }}
-{{- $scratch.Add "meta" (slice .) }}
+{{- $authors := . }}
+{{- with site.Params.highlightAuthor }}{{ $authors = replace $authors . (printf "<strong>%s</strong>" .) }}{{ end }}
+{{- $scratch.Add "meta" (slice $authors) }}
 {{- end }}
+{{- end }}
+
+{{- with .Params.venue -}}
+{{- $scratch.Set "meta" (($scratch.Get "meta") | default slice | append (printf "<em>%s</em>" .)) }}
 {{- end }}
 
 {{- with ($scratch.Get "meta") }}

@@ -1,0 +1,66 @@
+{{- /*
+  Compact card for a paper in list pages: thumbnail | title, authors, venue, teaser, links.
+  Thumbnail: cover.thumb if set, else cover.video, else cover.image
+  (cropped to the frame by CSS on desktop, shown whole on mobile).
+  Optional: cover.thumbPosition (CSS object-position, e.g. "left"), default "center".
+*/ -}}
+{{- $me := site.Params.highlightAuthor }}
+<article class="post-entry paper-card">
+  {{- with .Params.cover.image }}
+  {{- $img := $.Resources.GetMatch (printf "*%s*" .) }}
+  {{- $video := "" }}{{ with $.Params.cover.video }}{{ $video = $.Resources.GetMatch . }}{{ end }}
+  {{- with $.Params.cover.thumb }}{{ $img = $.Resources.Get . }}{{ $video = "" }}{{ end }}
+  {{- $pos := $.Params.cover.thumbPosition | default "center" }}
+  {{- $alt := $.Params.cover.alt | default $.Title }}
+  <div class="paper-thumb">
+    {{- if $video }}
+    <video autoplay muted loop playsinline disablepictureinpicture preload="metadata" aria-label="{{ $alt }}"
+      style="object-position: {{ $pos | safeCSS }}"{{ with $img }} poster="{{ .RelPermalink }}"{{ end }}>
+      <source src="{{ $video.RelPermalink }}" type="{{ $video.MediaType.Type }}">
+    </video>
+    {{- else if $img }}
+    {{- $t := $img }}
+    {{- if in (slice "jpeg" "png" "webp" "tiff" "bmp") $img.MediaType.SubType }}
+      {{- $t = $img.Resize (printf "%dx webp" (math.Min $img.Width 720 | int)) }}
+    {{- end }}
+    <img loading="lazy" src="{{ $t.RelPermalink }}" width="{{ $t.Width }}" height="{{ $t.Height }}" alt="{{ $alt }}"
+      style="object-position: {{ $pos | safeCSS }}">
+    {{- end }}
+  </div>
+  {{- end }}
+
+  <div class="paper-body">
+    <header class="entry-header">
+      <h2>{{ .Title }}{{ if .Draft }} <span class="paper-draft">draft</span>{{ end }}</h2>
+    </header>
+
+    {{- with .Params.author }}
+    <p class="paper-authors">
+      {{- range $i, $a := . }}{{ if $i }}, {{ end }}{{ if eq $a $me }}<strong>{{ $a }}</strong>{{ else }}{{ $a }}{{ end }}{{ end -}}
+    </p>
+    {{- end }}
+
+    <p class="paper-venue">
+      {{- with .Params.venue }}<span class="venue-badge">{{ . }}</span>{{ end }}
+      <span class="paper-date">{{ .Date | time.Format "January 2006" }}</span>
+    </p>
+
+    {{- if not .Params.hideSummary }}
+    <p class="entry-content">{{ .Summary | plainify | htmlUnescape }}</p>
+    {{- end }}
+
+    {{- if or .Params.links .Params.bibtex }}
+    <p class="paper-chips">
+      {{- range .Params.links }}
+        {{- $url := .url }}
+        {{- with $.Resources.Get .url }}{{ $url = .RelPermalink }}{{ end }}
+        <a class="chip" href="{{ $url }}"{{ if strings.HasPrefix $url "http" }} target="_blank" rel="noopener"{{ end }}>{{ .name }}</a>
+      {{- end }}
+      {{- if .Params.bibtex }}
+        <a class="chip" href="{{ .RelPermalink }}#citation">BibTeX</a>
+      {{- end }}
+    </p>
+    {{- end }}
+  </div>
+  <a class="entry-link" aria-label="{{ .Title | plainify }}" href="{{ .Permalink }}"></a>
+</article>

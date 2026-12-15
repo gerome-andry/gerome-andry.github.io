@@ -1,0 +1,17 @@
+{{- /*
+  Looping, muted video from the page bundle (a light replacement for GIFs).
+  Usage: {{< video src="banner.mp4" poster="banner.webp" caption="Optional caption" >}}
+*/ -}}
+{{- $src := .Page.Resources.GetMatch (.Get "src") -}}
+{{- if not $src }}{{ errorf "video shortcode: %q not found in page bundle of %s" (.Get "src") .Page.File.Path }}{{ end -}}
+{{- $poster := "" }}{{ with .Get "poster" }}{{ $poster = $.Page.Resources.GetMatch . }}{{ end -}}
+<figure class="video">
+  <video autoplay muted loop playsinline disablepictureinpicture preload="metadata"
+    {{- with $poster }} poster="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}"{{ end }}
+    {{- with $.Get "caption" }} aria-label="{{ . | plainify }}"{{ end }}>
+    <source src="{{ $src.RelPermalink }}" type="{{ $src.MediaType.Type }}">
+  </video>
+  {{- with .Get "caption" }}
+  <figcaption><p>{{ . | markdownify }}</p></figcaption>
+  {{- end }}
+</figure>
