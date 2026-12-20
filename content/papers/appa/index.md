@@ -17,7 +17,8 @@ venue: "NeurIPS 2025 · ML4PS workshop"
 arxiv: "2504.18720"
 links:
   - {name: Paper, url: "https://arxiv.org/abs/2504.18720"}
-  - {name: Poster, url: "https://openreview.net/forum?id=Xj996slUu7"}
+  - {name: Poster, url: "https://neurips.cc/virtual/2025/loc/san-diego/122972"}
+  - {name: OpenReview, url: "https://openreview.net/forum?id=Xj996slUu7"}
   # - {name: Code, url: "https://github.com/..."}
 bibtex: |
   @article{andry2025appa,
