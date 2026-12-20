@@ -3,7 +3,7 @@ title: "Kalman Posterior Sampling with Diffusion Priors and Simulation-Based Lik
 date: 2026-12-04
 tags: ["diffusion models", "inverse problems", "simulation-based inference"]
 author: ["Gérôme Andry", "Thomas Savary", "François Rozet", "Gilles Louppe"]
-venue: "arXiv preprint"
+venue: "ICLR 2027"
 arxiv: "2612.07328"
 description: "Kalman Posterior Sampling (KPS): posterior sampling with diffusion priors when the likelihood is a black-box stochastic simulator."
 summary: "Diffusion posterior samplers need a likelihood and its gradients; scientific simulators rarely provide either. KPS combines the diffusion prior and the simulator in a Kalman update, using simulations alone."
@@ -15,14 +15,15 @@ cover:
   hiddenInSingle: false
 links:
   - {name: Paper, url: "https://arxiv.org/abs/2612.07328"}
+  - {name: OpenReview, url: "https://openreview.net/forum?id=xsZZDVfGan"}
   # - {name: Code, url: "https://github.com/..."}
   # - {name: Slides, url: "slides.pdf"}  # file in this folder
 bibtex: |
-  @article{andry2026kalman,
-    title   = {Kalman Posterior Sampling with Diffusion Priors and Simulation-Based Likelihoods},
-    author  = {Andry, Gérôme and Savary, Thomas and Rozet, François and Louppe, Gilles},
-    journal = {arXiv preprint arXiv:2612.07328},
-    year    = {2026}
+  @inproceedings{andry2027kalman,
+    title     = {Kalman Posterior Sampling with Diffusion Priors and Simulation-Based Likelihoods},
+    author    = {Andry, G{\'e}r{\^o}me and Savary, Thomas and Rozet, Fran{\c{c}}ois and Louppe, Gilles},
+    booktitle = {International Conference on Learning Representations},
+    year      = {2027}
   }
 showToc: false
 ---
